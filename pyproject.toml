@@ -23,7 +23,7 @@ PyYAML = "^6.0.3"
 Quart = ">=0.20,<0.23"
 aiohttp = "^3.13"
 Flask-Caching = "^2.3"
-sentry-sdk = "^2.57"
+sentry-sdk = ">=2.57,<4.0"
 uvicorn = {extras = ["standard"], version = ">=0.44,<0.55"}
 coloredlogs = "*"
 
