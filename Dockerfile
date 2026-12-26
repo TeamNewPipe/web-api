@@ -20,7 +20,7 @@ COPY np_web_api/ /app/np_web_api/
 RUN pip install .
 
 HEALTHCHECK --interval=5m --timeout=15s \
-    CMD curl -f http://localhost:5000/data.json || exit 1
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/data.json', timeout=15).close()"]
 
 # using just one worker worked fine so far, and allows for some very crappy "synchronization" between requests by just
 # using global variables, which help prevent concurrent requests to update cached data
